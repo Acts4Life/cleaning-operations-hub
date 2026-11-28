@@ -1,0 +1,481 @@
+{
+  "scope": "Business Hub",
+  "application_binding": "UNKNOWN",
+  "databases": {
+    "Clients": {
+      "properties": [
+        {
+          "name": "Address",
+          "type": "text"
+        },
+        {
+          "name": "Avg Time To Clean",
+          "type": "select",
+          "options": [
+            "1 hr",
+            "1.5 hr",
+            "2 hr",
+            "2.5 hr",
+            "3 hr",
+            "3.5 hr",
+            "4 hr",
+            "4.5 hr",
+            "5 hr"
+          ]
+        },
+        {
+          "name": "Calendar Date",
+          "type": "date"
+        },
+        {
+          "name": "Charged",
+          "type": "number"
+        },
+        {
+          "name": "Client Name",
+          "type": "title"
+        },
+        {
+          "name": "Frequency",
+          "type": "select",
+          "options": [
+            "Weekly",
+            "Bi-weekly",
+            "Monthly",
+            "One-Time",
+            "BI-monthly",
+            "Every 3 months"
+          ]
+        },
+        {
+          "name": "Helper A Amount",
+          "type": "number"
+        },
+        {
+          "name": "Job Type",
+          "type": "select",
+          "options": [
+            "Deep Clean",
+            "Regular",
+            "Move-Out",
+            "Other"
+          ]
+        },
+        {
+          "name": "Jobs",
+          "type": "relation",
+          "target": "Jobs Log"
+        },
+        {
+          "name": "Helper B Amount",
+          "type": "number"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Phone",
+          "type": "phone"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": [
+            "Active",
+            "Inactive",
+            "New"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "source": "Clients",
+          "name": "Default view",
+          "type": "table",
+          "filter": "None shown",
+          "sort": "None shown"
+        },
+        {
+          "source": "Clients",
+          "name": "Week Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Calendar Date"
+        },
+        {
+          "source": "Clients",
+          "name": "Month Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Calendar Date"
+        },
+        {
+          "source": "View of Clients - All Clients",
+          "name": "All Clients",
+          "type": "table",
+          "filter": "None shown",
+          "sort": "Client Name ascending"
+        },
+        {
+          "source": "View of Clients - All Clients",
+          "name": "Week Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Calendar Date"
+        },
+        {
+          "source": "View of Clients - All Clients",
+          "name": "Month Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Calendar Date"
+        }
+      ],
+      "templates": [
+        "New Client"
+      ],
+      "template_visibility": "listed default"
+    },
+    "Jobs Log": {
+      "properties": [
+        {
+          "name": "Amount Charged",
+          "type": "number"
+        },
+        {
+          "name": "Client",
+          "type": "relation",
+          "target": "Clients"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Helper A Amount",
+          "type": "number"
+        },
+        {
+          "name": "Job",
+          "type": "title"
+        },
+        {
+          "name": "Helper B Amount",
+          "type": "number"
+        },
+        {
+          "name": "Net Profit",
+          "type": "formula",
+          "expression": "UNKNOWN",
+          "documented_behavior": "Calculated: Amount Charged - Helper B Amount - Helper A Amount"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Number of Workers (calc)",
+          "type": "formula",
+          "expression": "UNKNOWN",
+          "documented_behavior": "Counts Helper B and Helper A when their entered pay is above zero"
+        },
+        {
+          "name": "Total Worker Pay",
+          "type": "number"
+        },
+        {
+          "name": "Worker Names",
+          "type": "multi-select",
+          "options": [
+            "Helper B",
+            "Helper A",
+            "Helper C"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "source": "Jobs Log",
+          "name": "\ud83d\udcc5 Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "Jobs Log",
+          "name": "Main",
+          "type": "table",
+          "filter": "None shown",
+          "sort": "Date descending",
+          "group": "Date by month, descending"
+        },
+        {
+          "source": "Jobs Log",
+          "name": "\ud83d\udcc5 Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "Jobs Log",
+          "name": "Week Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "Jobs Log",
+          "name": "Month Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "View of Jobs Log",
+          "name": "\ud83d\udcc5 Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "View of Jobs Log",
+          "name": "Month List",
+          "type": "table",
+          "filter": "Date relative to surrounding month",
+          "sort": "Date descending"
+        },
+        {
+          "source": "View of Jobs Log",
+          "name": "Week Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "View of Jobs Log",
+          "name": "Month Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "View of Jobs Log - This Week",
+          "name": "This Week",
+          "type": "table",
+          "filter": "Date relative to surrounding week",
+          "sort": "Date ascending"
+        },
+        {
+          "source": "View of Jobs Log - This Week",
+          "name": "Week Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "View of Jobs Log - This Week",
+          "name": "Month Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "View of Jobs Log - Last Week",
+          "name": "Last Week",
+          "type": "table",
+          "filter": "Date relative to one week in the past",
+          "sort": "Date ascending"
+        },
+        {
+          "source": "View of Jobs Log - Last Week",
+          "name": "Week Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "View of Jobs Log - Last Week",
+          "name": "Month Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        }
+      ],
+      "templates": [
+        "New Job"
+      ],
+      "template_visibility": "listed default"
+    },
+    "Workers": {
+      "properties": [
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Helper A Earned",
+          "type": "number"
+        },
+        {
+          "name": "Houses Done",
+          "type": "relation",
+          "target": "Clients"
+        },
+        {
+          "name": "ID #",
+          "type": "title"
+        },
+        {
+          "name": "Helper B Earned",
+          "type": "number"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Worker",
+          "type": "select",
+          "options": [
+            "Helper B",
+            "Helper A"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "source": "Workers",
+          "name": "All Logs",
+          "type": "table",
+          "filter": "None shown",
+          "sort": "Date descending"
+        },
+        {
+          "source": "Workers",
+          "name": "\ud83d\udcc5 Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "Workers",
+          "name": "\ud83e\udd67 Helper B Weekly Earnings",
+          "type": "chart",
+          "filter": "Worker equals Helper B",
+          "sort": "None shown",
+          "chart": "Donut counting records grouped by ID #, manual group order"
+        },
+        {
+          "source": "Workers",
+          "name": "Week Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "Workers",
+          "name": "Month Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        }
+      ],
+      "templates": [],
+      "template_visibility": "none listed"
+    },
+    "Expenses": {
+      "properties": [
+        {
+          "name": "Amount",
+          "type": "number"
+        },
+        {
+          "name": "Category",
+          "type": "select",
+          "options": [
+            "Supplies",
+            "Gas",
+            "Equipment",
+            "Marketing",
+            "Other"
+          ]
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Description",
+          "type": "title"
+        },
+        {
+          "name": "Payment Method",
+          "type": "select",
+          "options": [
+            "Cash",
+            "Card",
+            "Check",
+            "Venmo/Zelle"
+          ]
+        },
+        {
+          "name": "Receipt?",
+          "type": "select",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "source": "Expenses",
+          "name": "Default view",
+          "type": "table",
+          "filter": "None shown",
+          "sort": "None shown"
+        },
+        {
+          "source": "Expenses",
+          "name": "Week Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        },
+        {
+          "source": "Expenses",
+          "name": "Month Calendar",
+          "type": "calendar",
+          "filter": "None shown",
+          "sort": "None shown",
+          "calendar_by": "Date"
+        }
+      ],
+      "templates": [],
+      "template_visibility": "none listed"
+    }
+  },
+  "purpose": "Logical structure only; no actual records, destinations, contacts or connection identifiers",
+  "schema_observed_as_of": "2026-11-28",
+  "reference_demo_binding": "See docs/DATA-MODEL.md for the independent offline JSON representation"
+}

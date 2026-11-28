@@ -1,0 +1,77 @@
+{
+  "clients": [
+    {
+      "id": "customer-001",
+      "name": "Example Customer A",
+      "usual_charge_units": 200,
+      "frequency": "Weekly",
+      "status": "Active"
+    },
+    {
+      "id": "customer-002",
+      "name": "Example Customer B",
+      "usual_charge_units": 180,
+      "frequency": "BI-monthly",
+      "status": "Active"
+    }
+  ],
+  "visits": [
+    {
+      "id": "visit-001",
+      "client_id": "customer-001",
+      "date": "2030-05-06",
+      "status": "scheduled",
+      "amount_charged_units": 220,
+      "helper_a_units": 40,
+      "helper_b_units": 0,
+      "completion_confirmed": false,
+      "payment_received_units": null
+    },
+    {
+      "id": "visit-002",
+      "client_id": "customer-002",
+      "date": "2030-05-06",
+      "status": "scheduled",
+      "amount_charged_units": 180,
+      "helper_a_units": 40,
+      "helper_b_units": 0,
+      "completion_confirmed": false,
+      "payment_received_units": null
+    },
+    {
+      "id": "visit-003",
+      "client_id": "customer-001",
+      "date": "2030-05-06",
+      "status": "scheduled",
+      "amount_charged_units": 80,
+      "helper_a_units": 0,
+      "helper_b_units": 0,
+      "completion_confirmed": false,
+      "payment_received_units": null
+    },
+    {
+      "id": "visit-004",
+      "client_id": "customer-002",
+      "date": "2030-05-04",
+      "status": "completed",
+      "amount_charged_units": 180,
+      "helper_a_units": 40,
+      "helper_b_units": 0,
+      "completion_confirmed": true,
+      "payment_received_units": null
+    }
+  ],
+  "worker_days": [],
+  "expenses": [
+    {
+      "id": "expense-001",
+      "date": "2030-05-06",
+      "description": "Example supplies",
+      "category": "Supplies",
+      "amount_units": 12,
+      "payment_method": "Card",
+      "receipt_available": false
+    }
+  ],
+  "history": []
+}

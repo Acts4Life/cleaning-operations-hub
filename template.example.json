@@ -1,0 +1,27 @@
+{
+  "company_name": "Example Cleaning Company",
+  "brand": {
+    "name": "Example Clean",
+    "colors": {
+      "primary": "#245C45",
+      "accent": "#F0C36D"
+    }
+  },
+  "services": [
+    "Regular",
+    "Deep Clean",
+    "Move-Out"
+  ],
+  "schedules": {
+    "calendar_demo": {
+      "time_zone": "UTC",
+      "start": "10:00",
+      "end": "14:00"
+    },
+    "review_cadence": "Operator selected; no scheduled task is installed"
+  },
+  "ai_provider": "your-provider",
+  "model": "your-model",
+  "integration_bindings": "UNKNOWN; no external connectors are implemented",
+  "configuration_contract": "Only schedules.calendar_demo is read by demo.py. Other fields are rebuild inputs, not runtime settings."
+}
